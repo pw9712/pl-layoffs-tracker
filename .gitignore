@@ -3,10 +3,10 @@ __pycache__/
 *.pyc
 .venv/
 
-# Claude Code — lokalne ustawienia użytkownika
+# Claude Code — user-local settings
 .claude/settings.local.json
 
-# System
+# OS
 .DS_Store
 Thumbs.db
 *.tmp

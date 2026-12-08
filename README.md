@@ -1,108 +1,114 @@
 # pl-layoffs-tracker
 
-Tracker zwolnień w **Polsce** — wszystkie branże. Baza aktualizowana codziennie,
-raporty tygodniowe i miesięczne w formie infografik SVG.
+A tracker of layoffs in **Poland** across all industries. The dataset is updated daily;
+weekly and monthly reports are published as SVG infographics.
 
-## Najnowszy raport tygodniowy
+> Reports are published in Polish, the language of the tracked region.
+> Code, data schema and documentation are in English.
+
+## Latest weekly report
 
 <!-- WEEKLY:START -->
-_Pierwszy raport wkrótce._
+_First report coming soon._
 <!-- WEEKLY:END -->
 
-## Najnowszy raport miesięczny
+## Latest monthly report
 
 <!-- MONTHLY:START -->
-_Pierwszy raport wkrótce._
+_First report coming soon._
 <!-- MONTHLY:END -->
 
-## Archiwum
+## Archive
 
-- Raporty tygodniowe: [`reports/weekly/`](reports/weekly/) (`RRRR-Www.svg`)
-- Raporty miesięczne: [`reports/monthly/`](reports/monthly/) (`RRRR-MM.svg`)
+- Weekly reports: [`reports/weekly/`](reports/weekly/) (`YYYY-Www.svg`)
+- Monthly reports: [`reports/monthly/`](reports/monthly/) (`YYYY-MM.svg`)
 
-## Metodologia
+## Methodology
 
-- **Zakres:** zwolnienia dotyczące pracowników zatrudnionych w Polsce, we wszystkich
-  branżach — także globalne redukcje, jeśli podano liczbę etatów lub lokalizację w Polsce.
-- **Próg:** zwolnienia od ok. **20 etatów**; mniejsze tylko w przypadku znanych firm lub zakładów.
-- **Źródła:** media ogólnopolskie i regionalne (m.in. PAP Biznes, Bankier, Business Insider
-  Polska, Puls Biznesu, Rzeczpospolita, money.pl), raporty bieżące ESPI/EBI spółek
-  giełdowych, komunikaty firm.
-- **Rytm:** codzienny przegląd informacji z ostatnich 48 godzin; w poniedziałek raport
-  tygodniowy, 1. dnia miesiąca raport miesięczny.
-- **Potwierdzanie:** każdą liczbę etatów staramy się potwierdzić w dwóch niezależnych
-  źródłach. Poziom pewności każdej pozycji:
-  - `high` — co najmniej dwa zgodne źródła,
-  - `medium` — jedno solidne źródło,
-  - `low` — informacja niepotwierdzona lub dane sprzeczne (pozycja zostaje, ale jest oznaczona).
-- **Weryfikacja:** przed każdym raportem tygodniowym losowa próbka nowych pozycji jest
-  niezależnie sprawdzana u źródła (kolumna `verified`).
-- **Deduplikacja:** ta sama firma, ogłoszenie w odstępie do 30 dni i ta sama lokalizacja
-  to jedno zdarzenie — kolejne informacje aktualizują istniejący wiersz.
-- **Liczenie w raportach:** pozycje bez podanej liczby etatów są liczone jako zdarzenia,
-  ale nie wchodzą do sumy etatów.
+- **Scope:** layoffs affecting employees working in Poland, in all industries — including
+  global job cuts when a headcount or a location in Poland is given.
+- **Threshold:** layoffs of roughly **20 jobs** or more; smaller ones only for well-known
+  companies or plants.
+- **Sources:** national and regional media (e.g. PAP Biznes, Bankier, Business Insider
+  Polska, Puls Biznesu, Rzeczpospolita, money.pl), ESPI/EBI current reports of listed
+  companies, company announcements.
+- **Cadence:** a daily review of news from the last 48 hours; a weekly report on Mondays
+  and a monthly report on the 1st of each month.
+- **Corroboration:** every headcount is checked against two independent sources where
+  possible. Each entry carries a confidence level:
+  - `high` — at least two consistent sources,
+  - `medium` — one solid source,
+  - `low` — unconfirmed or conflicting information (kept in the dataset, but flagged).
+- **Verification:** before each weekly report a sample of new entries is independently
+  checked against the original sources (column `verified`).
+- **Deduplication:** the same company, announcements no more than 30 days apart and the
+  same location count as one event — later news updates the existing row.
+- **Counting in reports:** entries without a headcount are counted as events but are not
+  included in the total number of jobs.
 
-## Ograniczenia danych
+## Data limitations
 
-- To **nie jest pełny rejestr** zwolnień w Polsce — obejmuje tylko przypadki opisane
-  publicznie (media, komunikaty spółek).
-- Liczby to najczęściej **zapowiedzi** (np. „do 300 osób”, „do 2027 r.”), a nie
-  zrealizowane zwolnienia. Ostateczna skala bywa mniejsza.
-- Nie korzystamy z danych urzędowych/GUS o zwolnieniach grupowych (publikowane zbyt rzadko).
-- Zbieranie i wstępna weryfikacja danych są wspierane przez AI (Claude Code). Mimo
-  zasad jakości mogą zdarzyć się błędy — poprawki i brakujące przypadki zgłaszaj
-  w [Issues](https://github.com/pw9712/pl-layoffs-tracker/issues), najlepiej z linkiem do źródła.
+- This is **not a complete register** of layoffs in Poland — it only covers cases reported
+  publicly (media, company disclosures).
+- Figures are usually **announcements** (e.g. "up to 300 people", "by 2027"), not completed
+  layoffs. The final scale is often smaller.
+- Official / Statistics Poland (GUS) data on collective redundancies is not used (it is
+  published too infrequently).
+- Data collection and initial verification are AI-assisted (Claude Code). Despite the
+  quality rules, errors are possible — please report corrections and missing cases in
+  [Issues](https://github.com/pw9712/pl-layoffs-tracker/issues), ideally with a source link.
 
-## Dane
+## Data
 
-Główna baza: [`data/layoffs.csv`](data/layoffs.csv) (UTF-8, separator `,`).
-Jeden wiersz = jedno zdarzenie zwolnień.
+Main dataset: [`data/layoffs.csv`](data/layoffs.csv) (UTF-8, comma-separated).
+One row = one layoff event.
 
-| kolumna | opis |
+| column | description |
 |---|---|
-| `id` | `slug-firmy-RRRR-MM` (miesiąc ogłoszenia) |
-| `company` | nazwa firmy |
-| `announced_date` | data ogłoszenia / pierwszej informacji (`RRRR-MM-DD`) |
-| `jobs_cut` | liczba etatów lub puste |
-| `jobs_cut_pct` | % załogi, jeśli podano zamiast liczby |
-| `jobs_note` | uwagi do liczby, np. „do 2027”, „maks.” |
-| `locations` | miasta/województwa w Polsce, rozdzielone `;` |
-| `voivodeship` | województwo główne lub `wiele` |
-| `sector` | `przemysł`, `automotive`, `energetyka-górnictwo`, `IT`, `SSC-BPO`, `finanse`, `telekom-media`, `handel`, `logistyka-transport`, `sektor-publiczny`, `inne` |
-| `stated_reason` | podany powód (krótko, własnymi słowami) |
-| `source_urls` | źródła, rozdzielone ` \| ` |
+| `id` | `company-slug-YYYY-MM` (month of announcement) |
+| `company` | company name |
+| `announced_date` | date of announcement / first report (`YYYY-MM-DD`) |
+| `jobs_cut` | number of jobs, or empty |
+| `jobs_cut_pct` | % of workforce, if given instead of a number |
+| `jobs_note` | remarks on the figure, e.g. "by 2027", "max." |
+| `locations` | cities/regions in Poland, separated by `;` |
+| `voivodeship` | main voivodeship (Polish name, lowercase) or `multiple` |
+| `sector` | `manufacturing`, `automotive`, `energy-mining`, `it`, `ssc-bpo`, `finance`, `telecom-media`, `retail`, `logistics-transport`, `public-sector`, `other` |
+| `stated_reason` | stated reason (short, paraphrased) |
+| `source_urls` | sources, separated by ` \| ` |
 | `confidence` | `high` / `medium` / `low` |
 | `verified` | `yes` / `no` / `failed` |
-| `first_seen` | data dodania do bazy |
-| `last_updated` | data ostatniej zmiany |
-| `notes` | sprzeczności, uwagi |
+| `first_seen` | date the row was added |
+| `last_updated` | date of the last change |
+| `notes` | conflicts, remarks |
 
-Surowe wyniki researchu (JSON) trafiają do [`data/staging/`](data/staging/) i są
-przechowywane, żeby dało się prześledzić pochodzenie każdego wiersza.
+Raw research output (JSON) is stored in [`data/staging/`](data/staging/) so the origin of
+every row can be traced.
 
-## Struktura repo
+## Repository structure
 
 ```
 README.md
-data/layoffs.csv           # główna baza
-data/staging/              # surowe wyniki researchu (JSON)
-reports/weekly/            # infografiki tygodniowe (SVG)
-reports/monthly/           # infografiki miesięczne (SVG)
-scripts/                   # generator infografik, łączenie danych
-tests/                     # testy skryptów
-docs/PLAN.md               # plan realizacji projektu
+data/layoffs.csv           # main dataset
+data/staging/              # raw research output (JSON)
+reports/weekly/            # weekly infographics (SVG)
+reports/monthly/           # monthly infographics (SVG)
+scripts/                   # report generator, data merging
+tests/                     # script tests
+docs/PLAN.md               # project implementation plan
 ```
 
-## Jak powstaje
+## How it is built
 
-Projekt prowadzony z użyciem [Claude Code](https://claude.com/claude-code):
-research przy wypełnianiu bazy wykonują subagenci (osobno dla przemysłu, usług biurowych
-oraz handlu/logistyki i reszty), a niezależny agent weryfikuje próbki. Infografiki
-generuje skrypt Pythona (biblioteka standardowa), nie model.
+The project is run with [Claude Code](https://claude.com/claude-code). When backfilling
+the dataset, research is done by subagents (one each for industry, office services, and
+retail/logistics/other), and an independent agent verifies samples. Infographics are
+generated by a Python script (standard library only), not by the model.
 
-## Licencja
+## License
 
-- Kod (`scripts/`, `tests/`): [MIT](LICENSE).
-- Dane (`data/`) i raporty (`reports/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pl) —
-  można je wykorzystywać z podaniem źródła („pl-layoffs-tracker”, link do repozytorium).
-  Prawa do treści artykułów źródłowych należą do ich wydawców; baza zawiera tylko fakty i linki.
+- Code (`scripts/`, `tests/`): [MIT](LICENSE).
+- Data (`data/`) and reports (`reports/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) —
+  free to reuse with attribution ("pl-layoffs-tracker", with a link to this repository).
+  Rights to the source articles belong to their publishers; the dataset contains only
+  facts and links.

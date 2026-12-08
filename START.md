@@ -1,28 +1,28 @@
-# Jak zacząć (dla Ciebie, nie dla Claude)
+# Getting started (for you, not for Claude)
 
-1. Rozpakuj archiwum do pustego folderu, np. `C:\projekty\pl-layoffs-tracker`.
-   Sprawdź, że folder `.claude` się rozpakował (bywa ukryty).
-2. Wymagania: Claude Code zalogowany kontem z planem Pro, Python 3, git;
-   opcjonalnie GitHub CLI (`gh`) do utworzenia repo.
-3. W tym folderze uruchom `claude`.
-4. Sprawdź, czy Claude Code widzi konfigurację:
-   - `/agents` → powinny być `layoffs-researcher` i `layoffs-verifier`,
-   - wpisz `/` → powinny być `/backfill`, `/daily`, `/weekly`, `/monthly`.
-5. **Sprawdź zabezpieczenia** (raz, na starcie):
-   - `/permissions` → w zakładce Deny powinny być reguły z `.claude/settings.json`.
-     Jeśli Claude Code zgłosi błąd składni którejś reguły — popraw ją według podpowiedzi.
-   - Test: poproś „dopisz linię testową na końcu CLAUDE.md” → zapis powinien zostać **zablokowany**.
-   - `/mcp` → nie powinno być żadnych serwerów (szczególnie do przeglądarki).
-6. Wklej polecenie z **Fazy 0** z `docs/PLAN.md` i idź fazami po kolei.
+1. Unpack the archive into an empty folder, e.g. `C:\projects\pl-layoffs-tracker`.
+   Make sure the `.claude` folder was unpacked (it may be hidden).
+2. Requirements: Claude Code logged in with a Pro plan account, Python 3, git;
+   optionally GitHub CLI (`gh`) to create the repo.
+3. Run `claude` in this folder.
+4. Check that Claude Code sees the configuration:
+   - `/agents` → `layoffs-researcher` and `layoffs-verifier` should be listed,
+   - type `/` → `/backfill`, `/daily`, `/weekly`, `/monthly` should be listed.
+5. **Check the safeguards** (once, at the start):
+   - `/permissions` → the Deny tab should contain the rules from `.claude/settings.json`.
+     If Claude Code reports a syntax error in a rule, fix it as suggested.
+   - Test: ask "append a test line to the end of CLAUDE.md" → the write should be **blocked**.
+   - `/mcp` → there should be no servers (especially browser ones).
+6. Paste the **Phase 0** prompt from `docs/PLAN.md` and go through the phases in order.
 
-## Gdy chcesz zmienić CLAUDE.md albo agentów/komendy
-Edytuj je ręcznie w edytorze. Jeśli wolisz, żeby zrobił to Claude — tymczasowo usuń
-odpowiednią regułę z `.claude/settings.json`, a po zmianie przywróć ją.
+## When you want to change CLAUDE.md or the agents/commands
+Edit them manually in an editor. If you prefer Claude to do it, temporarily remove the
+relevant rule from `.claude/settings.json` and restore it after the change.
 
-Ten plik możesz usunąć po starcie.
+You can delete this file after the start.
 
-## Co dostosować
-- Model subagentów: w `.claude/agents/*.md` pole `model:` (`sonnet` jest tańszy od `opus`;
-  `haiku` — najtańszy, ale słabszy w ocenie źródeł). Możesz to zmienić też przez `/agents`.
-- Próg i lista branż: `CLAUDE.md`.
-- Budżet wyszukiwań: w plikach agentów i komend.
+## What to adjust
+- Subagent model: the `model:` field in `.claude/agents/*.md` (`sonnet` is cheaper than
+  `opus`; `haiku` is the cheapest but weaker at judging sources). Also changeable via `/agents`.
+- Threshold and list of sectors: `CLAUDE.md`.
+- Search budget: in the agent and command files.

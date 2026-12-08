@@ -1,52 +1,56 @@
-# Plan realizacji — pl-layoffs-tracker
+# Implementation plan — pl-layoffs-tracker
 
-Każdą fazę zaczynasz osobnym poleceniem w Claude Code. Claude pyta o zgodę przed
-uruchomieniem agentów, commitami i pushami (zasada z CLAUDE.md).
+Each phase starts with a separate prompt in Claude Code. Claude asks for consent before
+running agents and before committing. Claude never pushes — the user pushes to GitHub.
 
-## Faza 0 — szkielet repo
-Polecenie do wklejenia:
-> Przeczytaj CLAUDE.md i docs/PLAN.md. Przygotuj szkielet repo zgodnie ze strukturą
-> z CLAUDE.md: README.md (opis projektu, metodologia, ograniczenia danych, sekcje na
-> raporty), .gitignore, puste katalogi z .gitkeep. Pokaż plan zmian przed zapisem.
-> Potem zainicjuj git i zaproponuj pierwszy commit. Repo na GitHubie: publiczne,
-> nazwa pl-layoffs-tracker — zapytaj, czy tworzę je przez `gh`, czy zrobię to ręcznie.
+Language rule: code, comments, tests, docs and commit messages are in English. Only the
+output reports (SVG infographics) use the language of the tracked region — Polish for Poland.
 
-## Faza 1 — skrypt łączący
-> Napisz scripts/merge_staging.py (Python, tylko biblioteka standardowa):
-> wczytuje JSON-y z data/staging/ podane w argumentach, nadaje id, deduplikuje wg
-> zasad z CLAUDE.md, uzupełnia first_seen/last_updated, zapisuje data/layoffs.csv
-> i wypisuje podsumowanie (nowe / zaktualizowane / konflikty do decyzji).
-> Konfliktów nie rozstrzygaj sam — wypisz je. Dodaj testy w tests/ (unittest).
+## Phase 0 — repository skeleton (done)
+> Read CLAUDE.md and docs/PLAN.md. Prepare the repository skeleton following the structure
+> in CLAUDE.md: README.md (project description, methodology, data limitations, report
+> sections), .gitignore, empty directories with .gitkeep. Show the plan before writing.
+> Then initialise git and propose the first commit. GitHub repo: public,
+> pl-layoffs-tracker.
 
-## Faza 2 — backfill (właściwe ćwiczenie z subagentami)
+## Phase 1 — merge script
+> Write scripts/merge_staging.py (Python, standard library only):
+> reads the JSON files from data/staging/ given as arguments, assigns ids, deduplicates
+> according to the rules in CLAUDE.md, fills in first_seen/last_updated, writes
+> data/layoffs.csv and prints a summary (new / updated / conflicts needing a decision).
+> Do not resolve conflicts automatically — list them. Add tests in tests/ (unittest).
+
+## Phase 2 — backfill (the actual subagent exercise)
 > /backfill 30
 
-Na co patrzeć: czy polecenia dla agentów są samowystarczalne, ile pozycji daje każdy
-segment, ile duplikatów między segmentami, co znalazł weryfikator.
+What to watch: whether the agent prompts are self-contained, how many entries each
+segment returns, how many duplicates appear across segments, what the verifier finds.
 
-## Faza 3 — generator infografik
-> Napisz scripts/report.py: `--period week|month --value <RRRR-Www|RRRR-MM>`.
-> Generuje samodzielny plik SVG (bez zewnętrznych zasobów, czytelny w README GitHuba
-> w trybie jasnym i ciemnym — tło własne, nie przezroczyste), szerokość ok. 900 px.
-> Zawartość: tytuł i okres; 3 kafelki (suma etatów, liczba zdarzeń, liczba firm);
-> top 10 firm (poziome słupki z liczbą etatów); podział na branże; podział na
-> województwa (lista lub słupki — mapa opcjonalnie później); oś czasu (zdarzenia
-> wg dni/tygodni); stopka: źródło danych, data generacji, odsetek pozycji
-> zweryfikowanych i z confidence=low. Pozycje bez liczby etatów licz w zdarzeniach,
-> ale nie w sumie (pokaż „+N bez podanej liczby”). Tylko biblioteka standardowa.
-> Najpierw pokaż szkic układu (ASCII), potem kod. Dodaj testy.
+## Phase 3 — infographic generator
+> Write scripts/report.py: `--period week|month --value <YYYY-Www|YYYY-MM>`.
+> Generates a self-contained SVG file (no external resources, readable in the GitHub
+> README in both light and dark mode — its own background, not transparent), about
+> 900 px wide. Content: title and period; 3 tiles (total jobs, number of events, number
+> of companies); top 10 companies (horizontal bars with job counts); breakdown by sector;
+> breakdown by voivodeship (list or bars — map optional later); timeline (events by
+> day/week); footer: data source, generation date, share of verified entries and of
+> entries with confidence=low. Entries without a headcount count as events but not in
+> the total (show "+N without a reported figure"). Standard library only.
+> All text in the SVG is in Polish (region language), kept in one label dictionary.
+> First show an ASCII layout sketch, then the code. Add tests.
 
-Po wygenerowaniu pierwszej infografiki obejrzyj ją i daj uwagi — iteruj w tej fazie.
+After the first infographic is generated, review it and give feedback — iterate within
+this phase.
 
-## Faza 4 — rytm pracy
-- Codziennie: `/daily`
-- W poniedziałek: `/weekly`
-- 1. dnia miesiąca: `/monthly`
+## Phase 4 — routine
+- Daily: `/daily`
+- Mondays: `/weekly`
+- 1st of the month: `/monthly`
 
-## Faza 5 (opcjonalnie) — automatyzacja
-Do sprawdzenia razem z Claude Code przed wdrożeniem:
-- **Harmonogram zadań Windows** uruchamiający Claude Code w trybie nieinteraktywnym
-  (`claude -p ...`) — komputer musi być włączony; trzeba ustalić uprawnienia narzędzi
-  (`--allowedTools`), bo w tym trybie nikt nie zatwierdza akcji. Commit/push zostawić ręcznie
-  albo na osobną decyzję.
-- Pamiętaj: każdy automatyczny przebieg zużywa limit planu Pro.
+## Phase 5 (optional) — automation
+To be reviewed together with Claude Code before rollout:
+- **Windows Task Scheduler** running Claude Code non-interactively (`claude -p ...`) —
+  the computer must be on; tool permissions must be set (`--allowedTools`), because nobody
+  approves actions in this mode. Commit stays manual or a separate decision; push is
+  always manual.
+- Remember: every automated run uses the Pro plan quota.

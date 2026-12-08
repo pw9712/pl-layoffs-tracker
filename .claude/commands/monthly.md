@@ -1,13 +1,13 @@
 ---
-description: Raport miesięczny - infografika SVG (bez AI researchu)
-argument-hint: [miesiąc RRRR-MM; domyślnie poprzedni pełny miesiąc]
+description: Monthly report - SVG infographic (no AI research)
+argument-hint: [month YYYY-MM; default: previous full month]
 ---
 
-Raport miesięczny dla $ARGUMENTS (jeśli puste: poprzedni pełny miesiąc).
+Monthly report for $ARGUMENTS (if empty: the previous full month).
 
-1. Sprawdź jakość danych za ten miesiąc: wiersze z `confidence=low`, `verified=failed`,
-   puste `jobs_cut` i `jobs_cut_pct`. Pokaż listę — nie poprawiaj bez zgody.
-2. Uruchom `python scripts/report.py --period month --value <RRRR-MM>` →
-   `reports/monthly/<RRRR-MM>.svg`.
-3. Zaktualizuj README (sekcja miesięczna + archiwum).
-4. Pokaż podsumowanie i zapytaj o commit.
+1. Check data quality for the month: rows with `confidence=low`, `verified=failed`,
+   empty `jobs_cut` and `jobs_cut_pct`. Show the list — do not fix anything without consent.
+2. Run `python scripts/report.py --period month --value <YYYY-MM>` →
+   `reports/monthly/<YYYY-MM>.svg` (report text in Polish, the region language).
+3. Update the README (monthly section + archive).
+4. Show a summary and ask about a commit. Never push — I push myself.

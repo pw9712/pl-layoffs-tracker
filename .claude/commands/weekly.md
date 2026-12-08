@@ -1,15 +1,15 @@
 ---
-description: Raport tygodniowy - weryfikacja nowych wpisów + infografika SVG
-argument-hint: [tydzień ISO, np. 2026-W50; domyślnie poprzedni pełny tydzień]
+description: Weekly report - verification of new entries + SVG infographic
+argument-hint: [ISO week, e.g. 2026-W50; default: previous full week]
 ---
 
-Raport tygodniowy dla tygodnia $ARGUMENTS (jeśli puste: poprzedni pełny tydzień ISO, pon–niedz).
+Weekly report for week $ARGUMENTS (if empty: the previous full ISO week, Mon–Sun).
 
-1. Wybierz wiersze z `announced_date` lub `first_seen` w tym tygodniu, które mają `verified=no`.
-   Jeśli jest ich więcej niż 5 — wylosuj 5 (priorytet: największe liczby etatów).
-2. Zapytaj o zgodę i uruchom `layoffs-verifier` na tych wierszach. Pokaż wyniki,
-   poprawki zastosuj po mojej zgodzie.
-3. Uruchom `python scripts/report.py --period week --value <tydzień>` →
-   `reports/weekly/<tydzień>.svg`.
-4. Zaktualizuj sekcję „Najnowszy raport” w README (osadzony SVG + link do archiwum).
-5. Pokaż podsumowanie liczbowe i zapytaj o commit.
+1. Select rows with `announced_date` or `first_seen` in that week that have `verified=no`.
+   If there are more than 5 — pick 5 (priority: the largest number of jobs).
+2. Ask for consent and run `layoffs-verifier` on those rows. Show the results; apply
+   fixes after my consent.
+3. Run `python scripts/report.py --period week --value <week>` →
+   `reports/weekly/<week>.svg` (report text in Polish, the region language).
+4. Update the "Latest weekly report" section in the README (embedded SVG + archive link).
+5. Show a numeric summary and ask about a commit. Never push — I push myself.

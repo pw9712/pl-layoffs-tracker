@@ -1,13 +1,15 @@
 ---
-description: Codzienna aktualizacja bazy (bez subagentów, oszczędnie)
+description: Daily dataset update (no subagents, quota-friendly)
 ---
 
-Codzienna aktualizacja trackera zwolnień w Polsce. **Nie uruchamiaj subagentów.**
+Daily update of the tracker of layoffs in Poland. **Do not run subagents.**
 
-1. Wyszukaj informacje o zwolnieniach w Polsce z ostatnich **48 godzin** (zakładka na
-   wypadek opóźnień), wszystkie branże. Budżet: maks. ok. 8 wyszukiwań i 8 otwartych stron.
-2. Dla każdej pozycji sprawdź w `data/layoffs.csv`, czy to nowe zdarzenie, czy aktualizacja
-   istniejącego (zasady deduplikacji z CLAUDE.md).
-3. Zapisz wynik do `data/staging/daily-<data>.json` i scal przez `scripts/merge_staging.py`.
-4. Pokaż krótko: nowe pozycje, zaktualizowane, odrzucone (poniżej progu / spoza PL).
-5. Zapytaj o commit (`data: daily <data>`). Jeśli nic nowego — napisz to i nie commituj.
+1. Search for news about layoffs in Poland from the last **48 hours** (overlap in case of
+   delays), all industries. Budget: at most ~8 searches and 8 opened pages.
+2. For each item check in `data/layoffs.csv` whether it is a new event or an update of an
+   existing one (deduplication rules in CLAUDE.md).
+3. Save the result to `data/staging/daily-<date>.json` and merge it with
+   `scripts/merge_staging.py`.
+4. Show briefly: new entries, updated entries, rejected ones (below threshold / outside Poland).
+5. Ask about a commit (`data: daily <date>`). If nothing is new — say so and do not commit.
+   Never push — I push myself.

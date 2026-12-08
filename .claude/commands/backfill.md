@@ -1,19 +1,21 @@
 ---
-description: Jednorazowe wypełnienie bazy za ostatnie N dni przy użyciu 3 researcherów + weryfikatora
-argument-hint: [liczba dni, domyślnie 30]
+description: One-off backfill of the dataset for the last N days using 3 researchers + a verifier
+argument-hint: [number of days, default 30]
 ---
 
-Backfill trackera zwolnień za ostatnie $ARGUMENTS dni (jeśli puste: 30). Zakres dat licz od dzisiejszej daty.
+Backfill the layoffs tracker for the last $ARGUMENTS days (if empty: 30). Count the date
+range back from today.
 
-1. **Plan i zgoda:** pokaż mi zakres dat, 3 segmenty (A, B, C z CLAUDE.md), nazwy plików
-   staging i treść polecenia dla researchera. Czekaj na moje „tak”.
-2. **Fan-out:** uruchom równolegle 3 subagentów `layoffs-researcher` (po jednym na segment),
-   każdy zapisuje do `data/staging/backfill-<segment>-<data>.json`.
-3. **Nadzór:** gdy agenci kończą, krótko raportuj (liczba pozycji, NOTES). Jeśli któryś wynik
-   jest wyraźnie słaby — zaproponuj korektę lub ponowne uruchomienie, nie rób tego bez zgody.
-4. **Scalenie:** połącz staging w `data/layoffs.csv` (użyj `scripts/merge_staging.py`,
-   a jeśli jeszcze nie istnieje — najpierw zaproponuj jego napisanie). Pokaż: ile nowych,
-   ile zduplikowanych, sprzeczności.
-5. **Weryfikacja:** wylosuj 5 wierszy i uruchom `layoffs-verifier`. Pokaż wyniki
-   i proponowane poprawki; zastosuj je dopiero po mojej zgodzie, ustaw `verified`.
-6. Podsumuj (tabela top 10 wg liczby etatów) i zapytaj o commit.
+1. **Plan and consent:** show me the date range, the 3 segments (A, B, C from CLAUDE.md),
+   the staging file names and the researcher prompt. Wait for my "yes".
+2. **Fan-out:** run 3 `layoffs-researcher` subagents in parallel (one per segment),
+   each writing to `data/staging/backfill-<segment>-<date>.json`.
+3. **Supervision:** as the agents finish, report briefly (number of entries, NOTES). If a
+   result is clearly weak — propose a correction or a re-run; do not do it without consent.
+4. **Merge:** merge staging into `data/layoffs.csv` (use `scripts/merge_staging.py`; if it
+   does not exist yet — first propose writing it). Show: how many new, how many
+   duplicates, conflicts.
+5. **Verification:** sample 5 rows and run `layoffs-verifier`. Show the results and the
+   proposed fixes; apply them only after my consent, set `verified`.
+6. Summarise (table of the top 10 by number of jobs) and ask about a commit.
+   Never push — I push myself.
