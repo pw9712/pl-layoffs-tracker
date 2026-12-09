@@ -101,6 +101,7 @@ reports/monthly/           # monthly infographics (SVG)
 scripts/                   # report generator, data merging
 tests/                     # script tests
 docs/PLAN.md               # project implementation plan
+docs/AGENTS.md             # agents, workflows and permissions (diagrams)
 ```
 
 ## How it is built
