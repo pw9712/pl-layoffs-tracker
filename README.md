@@ -15,7 +15,9 @@ _First report coming soon._
 ## Latest monthly report
 
 <!-- MONTHLY:START -->
-_First report coming soon._
+[![Zwolnienia w Polsce — listopad 2026](reports/monthly/2026-11.svg)](reports/monthly/2026-11.md)
+
+[Szczegóły i źródła →](reports/monthly/2026-11.md)
 <!-- MONTHLY:END -->
 
 ## Archive
