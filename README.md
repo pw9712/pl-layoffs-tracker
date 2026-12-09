@@ -28,6 +28,45 @@ _First report coming soon._
 Each infographic has a companion page with the same name (`.md`) listing every event
 with links to its sources.
 
+## Usage
+
+### With Claude Code
+
+Open the repository folder in Claude Code and type a command in the chat:
+
+| Command | When | What it does |
+|---|---|---|
+| `/daily` | every day | Searches news from the last 48 hours, merges new events into `data/layoffs.csv`, asks before committing. |
+| `/weekly [YYYY-Www]` | Mondays | Verifies up to 5 new rows (asks first), builds the weekly SVG and its source page, updates this README, asks before committing. |
+| `/monthly [YYYY-MM]` | 1st of the month | Builds the monthly SVG and its source page, updates this README, asks before committing. No web research. |
+| `/backfill [days]` | once | Fills the dataset for the last N days (default 30) using research subagents and a verifier. |
+
+Without an argument, `/weekly` and `/monthly` use the last full week or month.
+Nothing is committed without confirmation, and nothing is ever pushed automatically.
+
+### Scripts only (no Claude needed)
+
+Python 3, standard library only:
+
+```
+python scripts/report.py --period week  --value 2026-W50   # -> reports/weekly/2026-W50.svg + .md
+python scripts/report.py --period month --value 2026-12    # -> reports/monthly/2026-12.svg + .md
+python scripts/merge_staging.py data/staging/FILE.json --dry-run   # preview a merge
+python scripts/merge_staging.py data/staging/FILE.json             # merge into the CSV
+python -m unittest discover -s tests                       # run the tests
+```
+
+### Applying changes from a cloud session
+
+If a Claude Code cloud session cannot push, it can hand over a commit as a patch file.
+Apply it in your local clone, check it and push:
+
+```
+git am 0001-<name>.patch
+git log -1
+git push
+```
+
 ## Methodology
 
 - **Scope:** layoffs affecting employees working in Poland, in all industries — including
