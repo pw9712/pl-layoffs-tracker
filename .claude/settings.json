@@ -5,7 +5,13 @@
       "Edit(./.claude/**)",
       "Bash(curl:*)",
       "Bash(wget:*)",
-      "Bash(Invoke-WebRequest:*)"
+      "Bash(Invoke-WebRequest:*)",
+      "PowerShell(Invoke-WebRequest:*)",
+      "PowerShell(iwr:*)",
+      "PowerShell(curl:*)",
+      "PowerShell(wget:*)",
+      "PowerShell(Invoke-RestMethod:*)",
+      "PowerShell(irm:*)"
     ]
   }
 }
