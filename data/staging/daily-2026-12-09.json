@@ -1,0 +1,16 @@
+[
+  {
+    "company": "Citi Solutions Center",
+    "announced_date": "2026-12-07",
+    "jobs_cut": 600,
+    "jobs_cut_pct": "",
+    "jobs_note": "max.; final decisions by 2027-01-11",
+    "locations": "Warszawa;Olsztyn",
+    "voivodeship": "multiple",
+    "sector": "ssc-bpo",
+    "stated_reason": "Simplifying organisational structure; aligning operating model with business priorities",
+    "source_urls": "https://finanse.wp.pl/citibank-zwalnia-w-polsce-600-osob-w-dwoch-miastach-7359311228660096a | https://superbiz.se.pl/wiadomosci/zwolnienia-grupowe-w-citibank-prace-straci-nawet-600-osob-aa-ptdA-eqFK-9Wrd.html",
+    "confidence": "medium",
+    "notes": "Polish branch of Citi Solutions Center (Citi group, >7k staff in Poland); employees informed 2026-12-07, consultations with staff representatives started. Offices: Warszawa (ul. Prosta, ul. Marynarska), Olsztyn (Centaurus). finanse.wp.pl cites Gazeta Wyborcza; superbiz cites finanse.wp.pl, so sources are not independent. bankier.pl article returned 403. No PUP notice mentioned."
+  }
+]
