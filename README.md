@@ -23,6 +23,9 @@ _First report coming soon._
 - Weekly reports: [`reports/weekly/`](reports/weekly/) (`YYYY-Www.svg`)
 - Monthly reports: [`reports/monthly/`](reports/monthly/) (`YYYY-MM.svg`)
 
+Each infographic has a companion page with the same name (`.md`) listing every event
+with links to its sources.
+
 ## Methodology
 
 - **Scope:** layoffs affecting employees working in Poland, in all industries — including

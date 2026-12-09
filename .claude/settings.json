@@ -2,7 +2,8 @@
   "permissions": {
     "deny": [
       "Edit(./CLAUDE.md)",
-      "Edit(./.claude/**)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/agents/**)",
       "Bash(curl:*)",
       "Bash(wget:*)",
       "Bash(Invoke-WebRequest:*)",

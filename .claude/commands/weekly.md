@@ -11,5 +11,8 @@ Weekly report for week $ARGUMENTS (if empty: the previous full ISO week, Mon–S
    fixes after my consent.
 3. Run `python scripts/report.py --period week --value <week>` →
    `reports/weekly/<week>.svg` (report text in Polish, the region language).
-4. Update the "Latest weekly report" section in the README (embedded SVG + archive link).
+   The script also writes `reports/weekly/<week>.md` (the infographic + all events with
+   clickable source links).
+4. Update the "Latest weekly report" section in the README: embedded SVG, a link
+   "Szczegóły i źródła →" to `reports/weekly/<week>.md` right below it, and an archive link.
 5. Show a numeric summary and ask about a commit. Never push — I push myself.
