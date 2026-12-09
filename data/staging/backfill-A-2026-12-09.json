@@ -1,0 +1,44 @@
+[
+  {
+    "company": "Grupa Żywiec",
+    "announced_date": "2026-11-25",
+    "jobs_cut": 61,
+    "jobs_cut_pct": "",
+    "jobs_note": "nationwide, planned for Nov-Dec 2026",
+    "locations": "cała Polska",
+    "voivodeship": "multiple",
+    "sector": "manufacturing",
+    "stated_reason": "Shrinking beer market; reorganization of sales department",
+    "source_urls": "https://superbiz.se.pl/wiadomosci/zwolnienia-na-swieta-grupa-zywiec-planuje-redukcje-pracownikow-aa-fUtf-ah72-wDCS.html | https://www.money.pl/gospodarka/jestesmy-mocno-zaskoczeni-nagle-zwolnienia-w-grupie-zywiec-7354893821892768a.html",
+    "confidence": "high",
+    "notes": "Notice filed with PUP Żywiec; company says the Żywiec brewery itself is not affected. Reason per superbiz only; money.pl gave none. Brewery (food and drink), classified as manufacturing."
+  },
+  {
+    "company": "TN Polska (Tsubaki Nakashima)",
+    "announced_date": "2026-11-05",
+    "jobs_cut": 255,
+    "jobs_cut_pct": "",
+    "jobs_note": "plant closure; operations reportedly until 30 Sep 2027 (one source)",
+    "locations": "Kraśnik",
+    "voivodeship": "lubelskie",
+    "sector": "manufacturing",
+    "stated_reason": "Plant liquidation; 2025 net loss of 30.6 mln zł",
+    "source_urls": "https://xyz.pl/dzieje-sie/tn-polska-zwalnia-ponad-250-osob-chce-tez-zlikwidowac-zaklad-w-krasniku-3606 | https://stalwart-manacus.pl/zwolnienia-grupowe-w-polsce-2026/",
+    "confidence": "medium",
+    "notes": "First report 5-6 Nov 2026, i.e. just before the requested range; included because coverage and severance talks (from 12 Nov) fall in range. Closing date 30 Sep 2027 comes only from the aggregator page. Official reason not stated."
+  },
+  {
+    "company": "Maripol",
+    "announced_date": "2026-11-08",
+    "jobs_cut": 259,
+    "jobs_cut_pct": "",
+    "jobs_note": "terminations scheduled Nov-Dec 2026",
+    "locations": "Kobylnica",
+    "voivodeship": "pomorskie",
+    "sector": "manufacturing",
+    "stated_reason": "Plant closure amid furniture sector crisis; no official reason given",
+    "source_urls": "https://www.money.pl/gospodarka/to-koniec-polskiej-fabryki-mebli-prace-straci-259-osob-7348744016230880a.html | https://stalwart-manacus.pl/zwolnienia-grupowe-w-polsce-2026/",
+    "confidence": "medium",
+    "notes": "money.pl article dated 8 Nov 2026, one day before the requested range. Breakdown: 211 blue-collar, 28 office, 20 students. The aggregator page lists it only as Q4 2026."
+  }
+]

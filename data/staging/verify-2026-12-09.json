@@ -1,0 +1,54 @@
+[
+  {
+    "id": "lg-electronics-mlawa-2026-11",
+    "status": "ok",
+    "issues": "Both URLs open and describe the event: LG Electronics Mlawa, 460 jobs, permanent reduction of TV lines, Jan-Mar layoffs (money.pl, published 2026-11-23); eska.pl (published 2026-11-26) gives the same 460, plant stays open (TVs, car radios), figure may change. Announced_date 2026-11-19 is not in either article (inferred from starosta meeting per notes); acceptable approximation but the exact notice date is unconfirmed. Both sources are reports of the same county-office information, so independence is partial; high is acceptable. No AI-directed text found.",
+    "suggested_fix": {},
+    "checked_urls": [
+      "https://www.money.pl/gospodarka/cztery-firmy-ponad-700-osob-fala-zwolnien-w-polskim-miescie-7354018691819520a.html",
+      "https://www.eska.pl/news/biznes/fala-zwolnien-w-mlawie-i-redukcja-759-etatow-powiat-prosi-rzad-o-pomoc-aa-Zoj9-n6az-ftNV.html"
+    ]
+  },
+  {
+    "id": "heesung-electronics-poland-2026-11",
+    "status": "corrected",
+    "issues": "Sector: no evidence Heesung Electronics Poland is an automotive supplier. Third-party directories (EMIS, Infobel) classify it as electronic component manufacturing; Eurofound describes the Korean parent as a maker of LCD/BLU display materials. Neither money.pl nor eska.pl mention automotive. Suggest sector=manufacturing and removing the 'automotive' assumption. Figure conflict confirmed: money.pl says Heesung 80 (Curtis 88); eska.pl says Heesung 88 (Curtis 80); total 759 consistent. A web search summary also reported a Czech outlet (iprima) with Heesung 80 / Curtis 88, which matches money.pl, but I did not open it; the same search snippet claimed 88 is 'more widely reported' for Heesung, which is not established. Keeping jobs_cut empty with low confidence is appropriate. Note: both articles agree on 'winding down / ending operations'; no dates per company beyond Dec-start mention in one search snippet (unverified).",
+    "suggested_fix": {
+      "sector": "manufacturing",
+      "notes": "money.pl says 80, eska.pl says 88 (Curtis Evoplast figures swapped the same way); total 759 is consistent either way. Sector manufacturing: directories list it as electronic components maker, no automotive link found."
+    },
+    "checked_urls": [
+      "https://www.money.pl/gospodarka/cztery-firmy-ponad-700-osob-fala-zwolnien-w-polskim-miescie-7354018691819520a.html",
+      "https://www.eska.pl/news/biznes/fala-zwolnien-w-mlawie-i-redukcja-759-etatow-powiat-prosi-rzad-o-pomoc-aa-Zoj9-n6az-ftNV.html"
+    ]
+  },
+  {
+    "id": "tn-polska-tsubaki-nakashima-2026-11",
+    "status": "ok",
+    "issues": "URL works (article 2026-11-06): TN Polska, 255 jobs, Krasnik, plant closure planned, workers learned on Thursday (2026-11-05), severance talks from 12 Nov, 2025 net loss 30.6 mln zl. Matches the row. Article states no explicit reason, so stated_reason is context-derived (loss), which the notes already flag. Extra search found only the same xyz.pl article (another xyz.pl URL, p=273060) and no independent confirmation; medium is appropriate. No AI-directed text found.",
+    "suggested_fix": {},
+    "checked_urls": [
+      "https://xyz.pl/dzieje-sie/tn-polska-zwalnia-ponad-250-osob-chce-tez-zlikwidowac-zaklad-w-krasniku-3606"
+    ]
+  },
+  {
+    "id": "bnp-paribas-bank-polska-2026-11",
+    "status": "ok",
+    "issues": "Both URLs open, both dated 2026-11-10: up to 400 employees, 2027-2029, board resolution 10 Nov, reason is operating-model adaptation, digitalisation and automation; no locations given. About 5% of ~7.1k matches (400/7100 = 5.6%, article says more than 5%). Caveat: xyz.pl cites PAP and both articles derive from the same current report, so the two sources are consistent but not fully independent; high is acceptable for an official bank report, medium would be the conservative alternative. No AI-directed text found (only copyright notice).",
+    "suggested_fix": {},
+    "checked_urls": [
+      "https://www.money.pl/banki/bnp-paribas-planuje-zwolnienia-grupowe-kilkaset-osob-w-trzy-lata-7349534089255392a.html",
+      "https://xyz.pl/?p=274355"
+    ]
+  },
+  {
+    "id": "grupa-zywiec-2026-11",
+    "status": "ok",
+    "issues": "Both URLs open and agree: 61 positions nationwide, notice filed with PUP Zywiec, layoffs planned Nov-Dec 2026, Zywiec brewery itself reportedly not affected. money.pl dated 2026-11-25 (matches announced_date), superbiz 2026-11-26. Reason (shrinking beer market, sales department reorganisation) only in superbiz, as noted. Sector manufacturing is reasonable although the cuts are in the sales department; minor remark only. No AI-directed text found (only copyright notice).",
+    "suggested_fix": {},
+    "checked_urls": [
+      "https://superbiz.se.pl/wiadomosci/zwolnienia-na-swieta-grupa-zywiec-planuje-redukcje-pracownikow-aa-fUtf-ah72-wDCS.html",
+      "https://www.money.pl/gospodarka/jestesmy-mocno-zaskoczeni-nagle-zwolnienia-w-grupie-zywiec-7354893821892768a.html"
+    ]
+  }
+]

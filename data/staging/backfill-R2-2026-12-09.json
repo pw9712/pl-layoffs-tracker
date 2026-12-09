@@ -1,0 +1,72 @@
+[
+  {
+    "company": "LG Electronics Mława",
+    "announced_date": "2026-11-19",
+    "jobs_cut": 460,
+    "jobs_cut_pct": "",
+    "jobs_note": "planned January-March 2027; final number may change",
+    "locations": "Mława",
+    "voivodeship": "mazowieckie",
+    "sector": "manufacturing",
+    "stated_reason": "Permanent reduction of the number of TV production lines",
+    "source_urls": "https://www.money.pl/gospodarka/cztery-firmy-ponad-700-osob-fala-zwolnien-w-polskim-miescie-7354018691819520a.html | https://www.eska.pl/news/biznes/fala-zwolnien-w-mlawie-i-redukcja-759-etatow-powiat-prosi-rzad-o-pomoc-aa-Zoj9-n6az-ftNV.html",
+    "confidence": "high",
+    "notes": "Exact notice date not given; 2026-11-19 is the date the starosta met LG (money.pl published 2026-11-23). Plant stays open (TVs, car radios). Part of four notices totalling 759 jobs in Mława."
+  },
+  {
+    "company": "Top Run Poland",
+    "announced_date": "2026-11-19",
+    "jobs_cut": 131,
+    "jobs_cut_pct": "",
+    "jobs_note": "end of 2026 to spring 2027",
+    "locations": "Mława",
+    "voivodeship": "mazowieckie",
+    "sector": "manufacturing",
+    "stated_reason": "Company is ending its operations in Mława",
+    "source_urls": "https://www.money.pl/gospodarka/cztery-firmy-ponad-700-osob-fala-zwolnien-w-polskim-miescie-7354018691819520a.html | https://www.eska.pl/news/biznes/fala-zwolnien-w-mlawie-i-redukcja-759-etatow-powiat-prosi-rzad-o-pomoc-aa-Zoj9-n6az-ftNV.html",
+    "confidence": "high",
+    "notes": "Exact notice date not given; date approximated as for LG Electronics Mława. Electronics cluster in Mława."
+  },
+  {
+    "company": "Heesung Electronics Poland",
+    "announced_date": "2026-11-19",
+    "jobs_cut": "",
+    "jobs_cut_pct": "",
+    "jobs_note": "80 or 88, sources conflict",
+    "locations": "Mława",
+    "voivodeship": "mazowieckie",
+    "sector": "automotive",
+    "stated_reason": "Winding down production in Mława",
+    "source_urls": "https://www.money.pl/gospodarka/cztery-firmy-ponad-700-osob-fala-zwolnien-w-polskim-miescie-7354018691819520a.html | https://www.eska.pl/news/biznes/fala-zwolnien-w-mlawie-i-redukcja-759-etatow-powiat-prosi-rzad-o-pomoc-aa-Zoj9-n6az-ftNV.html",
+    "confidence": "medium",
+    "notes": "money.pl says 80, eska.pl says 88 (Curtis Evoplast figures swapped the same way); total 759 is consistent either way. Sector set to automotive as assumption (Heesung is an automotive electronics supplier; not stated in sources) - verify."
+  },
+  {
+    "company": "Curtis Evoplast",
+    "announced_date": "2026-11-19",
+    "jobs_cut": "",
+    "jobs_cut_pct": "",
+    "jobs_note": "80 or 88, sources conflict",
+    "locations": "Mława",
+    "voivodeship": "mazowieckie",
+    "sector": "manufacturing",
+    "stated_reason": "Job reduction; company continues operating",
+    "source_urls": "https://www.money.pl/gospodarka/cztery-firmy-ponad-700-osob-fala-zwolnien-w-polskim-miescie-7354018691819520a.html | https://www.eska.pl/news/biznes/fala-zwolnien-w-mlawie-i-redukcja-759-etatow-powiat-prosi-rzad-o-pomoc-aa-Zoj9-n6az-ftNV.html",
+    "confidence": "medium",
+    "notes": "money.pl says 88, eska.pl says 80 (Heesung figures swapped); total 759 is consistent either way."
+  },
+  {
+    "company": "Maripol",
+    "announced_date": "2026-11-08",
+    "jobs_cut": 259,
+    "jobs_cut_pct": "",
+    "jobs_note": "all employees: 211 manual, 28 office, 20 students; contracts end Nov-Dec 2026",
+    "locations": "Kobylnica",
+    "voivodeship": "pomorskie",
+    "sector": "manufacturing",
+    "stated_reason": "Plant liquidation; competition from Asian furniture suppliers",
+    "source_urls": "https://www.money.pl/gospodarka/to-koniec-polskiej-fabryki-mebli-prace-straci-259-osob-7348744016230880a.html",
+    "confidence": "medium",
+    "notes": "Only one reputable source found (money.pl, quotes Słupsk labour office); no second independent source found. Polipol group."
+  }
+]

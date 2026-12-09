@@ -1,0 +1,16 @@
+[
+  {
+    "company": "BNP Paribas Bank Polska",
+    "announced_date": "2026-11-10",
+    "jobs_cut": 400,
+    "jobs_cut_pct": "",
+    "jobs_note": "max.; spread over 2027-2029; about 5% of ~7.1k staff",
+    "locations": "",
+    "voivodeship": "",
+    "sector": "finance",
+    "stated_reason": "Adjusting operating model; digitalisation and automation of processes",
+    "source_urls": "https://www.money.pl/banki/bnp-paribas-planuje-zwolnienia-grupowe-kilkaset-osob-w-trzy-lata-7349534089255392a.html | https://xyz.pl/?p=274355",
+    "confidence": "high",
+    "notes": "Board resolution of 10 Nov 2026 (current report). Locations not stated in sources."
+  }
+]
