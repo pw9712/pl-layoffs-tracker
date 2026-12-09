@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Claude Code — lokalne ustawienia użytkownika
+.claude/settings.local.json
+
+# System
+.DS_Store
+Thumbs.db
+*.tmp
